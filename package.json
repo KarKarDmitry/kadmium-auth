@@ -1,5 +1,5 @@
 {
-	"name": "auth",
+	"name": "@karkardmitry/kadmium-auth",
 	"private": true,
 	"version": "0.0.1",
 	"type": "module",
@@ -15,7 +15,10 @@
 		"db:push": "drizzle-kit push",
 		"db:generate": "drizzle-kit generate",
 		"db:migrate": "drizzle-kit migrate",
-		"db:studio": "drizzle-kit studio"
+		"db:studio": "drizzle-kit studio",
+
+		"kadmium:auth:bootstrap": "ts-node ./src/lib/server/bootstrap.ts",
+		"kadmium:auth:prod": "node build/index.js"
 	},
 	"devDependencies": {
 		"@eslint/compat": "^2.0.4",

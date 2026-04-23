@@ -1,5 +1,8 @@
 import type { Handle } from '@sveltejs/kit';
 import { verifyAccessToken } from '$lib/server/auth/jwt';
+import bootstap from '$lib/server/bootstrap'
+
+await bootstap();
 
 export const handle: Handle = async ({ event, resolve }) => {
 	// Try to get token from cookie first, then header
