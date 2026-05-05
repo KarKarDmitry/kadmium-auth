@@ -21,11 +21,8 @@ import { db } from "$lib/server/db";
 import { refreshTokens } from "$lib/server/db/schema";
 import { gt } from "drizzle-orm";
 
-const ALLOWED_ORIGINS = [
-  "https://test.mettem.local",
-  "https://tabel.mettem.local",
-  "https://opp.mettem.local",
-];
+const ENV_ORIGINS = process.env.ALLOWED_ORIGINS;
+const ALLOWED_ORIGINS = ENV_ORIGINS ? ENV_ORIGINS.split(",") : [];
 
 export const POST: RequestHandler = async ({ request, cookies }) => {
   try {
